@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALX Szkolenie 21-22.12.2026</title>
+  <style>
+    :root {
+      --bg-body: #f8f9fa;
+      --bg-dark: #212529;
+      --bg-white: #ffffff;
+      --primary: #0d6efd;
+      --success: #198754;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --text-main: #212529;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Górny pasek (Navbar) */
+    .navbar {
+      background-color: var(--bg-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .search-input {
+      background-color: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+      width: 40%;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #adb5bd;
+    }
+
+    .nav-logout {
+      color: #adb5bd;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-logout:hover {
+      color: #fff;
+    }
+
+    /* Układ główny */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 52px);
+    }
+
+    /* Pasek boczny (Sidebar) */
+    .sidebar {
+      width: 240px;
+      background-color: var(--bg-white);
+      border-right: 1px solid var(--border-color);
+      padding: 1.25rem 0;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.15s;
+    }
+
+    .nav-link:hover {
+      background-color: #f1f3f5;
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      font-weight: 600;
+      background-color: #e7f1ff;
+      border-right: 3px solid var(--primary);
+    }
+
+    .sidebar-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 1.25rem 1.25rem 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Główna zawartość */
+    .main-content {
+      flex-grow: 1;
+      padding: 1.75rem 2rem;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.875rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--text-muted);
+      color: var(--text-muted);
+      margin-right: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-muted);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+
+    /* Karty statystyk (Grid) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-white);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      padding: 1.25rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .text-success { color: var(--success); font-size: 0.85rem; }
+    .text-danger { color: var(--danger); font-size: 0.85rem; }
+    .text-muted { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* Tabela */
+    .table-card {
+      background-color: var(--bg-white);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+
+    tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Etykiety statusów (Badges) */
+    .badge {
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .bg-success { background-color: var(--success); }
+    .bg-warning { background-color: var(--warning); color: #000; }
+    .bg-danger { background-color: var(--danger); }
+
+    /* Responsywność na telefony */
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .search-input {
+        display: none;
+      }
+      .main-content {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Górny pasek -->
+  <header class="navbar">
+    <a class="navbar-brand" href="#">ALX szkolenie GIT</a>
+    <input class="search-input" type="text" placeholder="Szukaj...">
+    <a class="nav-logout" href="#">Wyloguj</a>
+  </header>
+
+  <div class="layout">
+    <!-- Pasek boczny -->
+    <nav class="sidebar">
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#">🏠 Pulpit</a></li>
+        <li><a class="nav-link" href="#">📄 Kursy</a></li>
+        <li><a class="nav-link" href="#">🛒 Zamówienia</a></li>
+        <li><a class="nav-link" href="#">👥 Klienci</a></li>
+        <li><a class="nav-link" href="#">📊 Raporty</a></li>
+      </ul>
+      <div class="sidebar-heading">Ustawienia</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#">⚙️ Konfiguracja</a></li>
+      </ul>
+    </nav>
+
+    <!-- Główna zawartość -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Przegląd</h1>
+        <div>
+          <button class="btn btn-outline">Eksportuj</button>
+          <button class="btn btn-primary">+ Nowy wpis</button>
+        </div>
+      </div>
+
+      <!-- Karty statystyk -->
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="card-subtitle">Przychód (miesiąc)</div>
+          <div class="card-title">42 500 zł</div>
+          <div class="text-success">▲ +12.5%</div>
+        </div>
+        <div class="card">
+          <div class="card-subtitle">Nowi użytkownicy</div>
+          <div class="card-title">1 240</div>
+          <div class="text-success">▲ +5.2%</div>
+        </div>
+        <div class="card">
+          <div class="card-subtitle">Zamówienia</div>
+          <div class="card-title">318</div>
+          <div class="text-danger">▼ -1.8%</div>
+        </div>
+        <div class="card">
+          <div class="card-subtitle">Aktywne zgłoszenia</div>
+          <div class="card-title">14</div>
+          <div class="text-muted">Bez zmian</div>
+        </div>
+      </div>
+
+      <!-- Tabela danych -->
+      <div class="table-card">
+        <div class="table-header">Ostatnie transakcje</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Klient</th>
+                <th>Data</th>
+                <th>Kwota</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1001</td>
+                <td>Jan Kowalski</td>
+                <td>22.12.2026</td>
+                <td>450,00 zł</td>
+                <td><span class="badge bg-success">Opłacone</span></td>
+              </tr>
+              <tr>
+                <td>#1002</td>
+                <td>Anna Nowak</td>
+                <td>21.12.2026</td>
+                <td>1 200,00 zł</td>
+                <td><span class="badge bg-warning">Oczekuje</span></td>
+              </tr>
+              <tr>
+                <td>#1003</td>
+                <td>Piotr Wiśniewski</td>
+                <td>20.12.2026</td>
+                <td>89,99 zł</td>
+                <td><span class="badge bg-danger">Anulowane</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  
+</div>
+
+</body>
+</html>
