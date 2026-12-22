@@ -1,3 +1,17 @@
+# konkretny plik w konkretnym miejscu:
+/katalog/tajny_plik.txt
+/tajny_plik.txt
+
+# cały katalog wraz z zawartością
+/target/
+
+# plik o podanej nazwie, ale w dowolnym miejscu:
+supertajny_plik.txt
+
+# lub wzorzec nazwy / wzorzec ścieżki za pomocą symboli wieloznacznych * ?
+
+# Poniżej rozszerzenia plików związane z C, które zasugerował GitHub
+
 # Prerequisites
 *.d
 
@@ -35,6 +49,11 @@
 *.i*86
 *.x86_64
 *.hex
+
+# można też tworzyć wpisy będące negacją domyślnych reguł,
+# wprowadzać wyjątki
+# tutaj: ogólnie pliki exe mają być ignorowane, ale ten jeden plik ma być jednak widoczny
+!/glowny_program.exe
 
 # Debug files
 *.dSYM/
